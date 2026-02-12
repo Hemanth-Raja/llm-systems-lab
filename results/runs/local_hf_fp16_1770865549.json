@@ -1,0 +1,56 @@
+{
+  "target": "local_hf_fp16",
+  "model_id": "mistralai/Mistral-7B-Instruct-v0.2",
+  "torch": "2.10.0+cu130",
+  "torch_cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "precision": "fp16",
+  "max_new_tokens": 128,
+  "iters": 12,
+  "warmup": 2,
+  "load_time_s": 190.179,
+  "latency_ms": {
+    "p50": 2675.23,
+    "p95": 2690.71,
+    "mean": 2679.08,
+    "min": 2663.54,
+    "max": 2710.49
+  },
+  "decode_tokens_per_s": {
+    "mean": 47.779,
+    "p50": 47.846
+  },
+  "new_tokens": {
+    "mean": 128,
+    "min": 128,
+    "max": 128
+  },
+  "gpu_mem_mib": {
+    "allocated_mib": 13820.63,
+    "reserved_mib": 13858.0,
+    "peak_allocated_mib": 13847.26
+  },
+  "samples": [
+    {
+      "e2e_ms": 2675.1323000062257,
+      "input_tokens": 15,
+      "output_tokens": 143,
+      "new_tokens": 128,
+      "text_preview": "Explain Triton dynamic batching in 5 bullet points.  1. Triton dynamic batching is a technique used in machine learning inference to optimize resource utilization and reduce latenc"
+    },
+    {
+      "e2e_ms": 2675.333099992713,
+      "input_tokens": 20,
+      "output_tokens": 148,
+      "new_tokens": 128,
+      "text_preview": "Summarize FSDP vs DeepSpeed ZeRO-2 in 6 bullets.  1. FSDP (Fully Sharded Data Parallelism) is a framework-agnostic approach to data parallelism that shards both data and model weig"
+    },
+    {
+      "e2e_ms": 2668.8896999985445,
+      "input_tokens": 20,
+      "output_tokens": 148,
+      "new_tokens": 128,
+      "text_preview": "Write a short troubleshooting checklist for CUDA OOM during decoding.  1. Check GPU memory usage:    * Use NVIDIA System Management Interface (nvidia-smi) to monitor GPU memory usa"
+    }
+  ]
+}

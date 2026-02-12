@@ -1,0 +1,12 @@
+FROM nvcr.io/nvidia/tritonserver:25.12-py3
+
+# Install deps needed by Python backend model.py
+RUN python3 -m pip install --no-cache-dir \
+    torch \
+    transformers \
+    accelerate \
+    safetensors \
+    huggingface_hub \
+    sentencepiece \
+    numpy \
+    psutil

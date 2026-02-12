@@ -1,0 +1,97 @@
+{
+  "target": "local_hf_fp16_v2",
+  "model_id": "mistralai/Mistral-7B-Instruct-v0.2",
+  "torch": "2.10.0+cu130",
+  "torch_cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "precision": "fp16",
+  "max_new_tokens": 128,
+  "iters": 8,
+  "load_time_s": 4.916,
+  "sweeps": [
+    {
+      "prompt_target_tokens": 128,
+      "input_tokens_actual_p50": 143,
+      "prefill_ms": {
+        "p50": 25.32,
+        "mean": 25.39
+      },
+      "decode_tok_s": {
+        "p50": 52.261,
+        "mean": 52.087
+      },
+      "e2e_ms": {
+        "p50": 2474.48,
+        "mean": 2483.05
+      },
+      "gpu_mem_mib": {
+        "allocated_mib": 13820.63,
+        "reserved_mib": 13900.0,
+        "peak_allocated_mib": 13869.44
+      }
+    },
+    {
+      "prompt_target_tokens": 512,
+      "input_tokens_actual_p50": 527,
+      "prefill_ms": {
+        "p50": 58.0,
+        "mean": 58.18
+      },
+      "decode_tok_s": {
+        "p50": 52.332,
+        "mean": 52.388
+      },
+      "e2e_ms": {
+        "p50": 2503.78,
+        "mean": 2501.53
+      },
+      "gpu_mem_mib": {
+        "allocated_mib": 13820.63,
+        "reserved_mib": 14088.0,
+        "peak_allocated_mib": 14020.19
+      }
+    },
+    {
+      "prompt_target_tokens": 1024,
+      "input_tokens_actual_p50": 1039,
+      "prefill_ms": {
+        "p50": 130.35,
+        "mean": 130.56
+      },
+      "decode_tok_s": {
+        "p50": 52.368,
+        "mean": 52.585
+      },
+      "e2e_ms": {
+        "p50": 2575.76,
+        "mean": 2565.13
+      },
+      "gpu_mem_mib": {
+        "allocated_mib": 13820.63,
+        "reserved_mib": 14454.0,
+        "peak_allocated_mib": 14358.29
+      }
+    },
+    {
+      "prompt_target_tokens": 2048,
+      "input_tokens_actual_p50": 2063,
+      "prefill_ms": {
+        "p50": 333.57,
+        "mean": 334.18
+      },
+      "decode_tok_s": {
+        "p50": 52.121,
+        "mean": 52.063
+      },
+      "e2e_ms": {
+        "p50": 2789.43,
+        "mean": 2792.81
+      },
+      "gpu_mem_mib": {
+        "allocated_mib": 13820.63,
+        "reserved_mib": 15624.0,
+        "peak_allocated_mib": 15475.3
+      }
+    }
+  ]
+}

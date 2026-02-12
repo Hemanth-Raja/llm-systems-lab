@@ -1,0 +1,60 @@
+{
+  "target": "triton_http_concurrency_sweep",
+  "triton_url": "127.0.0.1:8000",
+  "model": "mistral7b_python",
+  "sweeps": [
+    {
+      "concurrency": 1,
+      "total_requests": 40,
+      "wall_time_s": 85.935,
+      "throughput_rps": 0.465,
+      "latency_ms": {
+        "p50": 2113.0,
+        "p95": 2445.66,
+        "mean": 2148.26,
+        "min": 2033.95,
+        "max": 2575.93
+      }
+    },
+    {
+      "concurrency": 2,
+      "total_requests": 40,
+      "wall_time_s": 86.802,
+      "throughput_rps": 0.461,
+      "latency_ms": {
+        "p50": 4314.65,
+        "p95": 4485.34,
+        "mean": 4286.27,
+        "min": 2131.68,
+        "max": 4684.57
+      }
+    },
+    {
+      "concurrency": 4,
+      "total_requests": 40,
+      "wall_time_s": 85.887,
+      "throughput_rps": 0.466,
+      "latency_ms": {
+        "p50": 8556.64,
+        "p95": 8784.59,
+        "mean": 8263.72,
+        "min": 2146.99,
+        "max": 8802.51
+      }
+    },
+    {
+      "concurrency": 8,
+      "total_requests": 40,
+      "wall_time_s": 85.435,
+      "throughput_rps": 0.468,
+      "latency_ms": {
+        "p50": 16929.75,
+        "p95": 17330.58,
+        "mean": 15531.13,
+        "min": 2137.75,
+        "max": 17472.21
+      }
+    }
+  ],
+  "note": "This measures request-level RPS and latency under concurrent clients. Python backend; dynamic batching not explicitly enabled beyond Triton scheduler."
+}

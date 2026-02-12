@@ -1,0 +1,24 @@
+# Python envs
+.venv/
+.venv_wsl/
+venv/
+.env/
+
+# Python junk
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# HuggingFace / caches
+.hf_cache/
+**/.cache/
+**/cache/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Results (keep runs, ignore temp)
+results/tmp/
+

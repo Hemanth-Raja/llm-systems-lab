@@ -1,0 +1,21 @@
+name: "mistral7b_python"
+backend: "python"
+max_batch_size: 8
+
+input [
+  {
+    name: "PROMPT"
+    data_type: TYPE_STRING
+    dims: [ 1 ]
+  }
+]
+
+output [
+  {
+    name: "TEXT"
+    data_type: TYPE_STRING
+    dims: [ 1 ]
+  }
+]
+
+instance_group [{ kind: KIND_GPU count: 1 }]

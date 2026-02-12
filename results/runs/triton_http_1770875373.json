@@ -1,0 +1,29 @@
+{
+  "target": "triton_http_fp16_python_backend",
+  "triton_url": "127.0.0.1:8000",
+  "model": "mistral7b_python",
+  "iters": 20,
+  "warmup": 3,
+  "latency_ms": {
+    "p50": 2144.39,
+    "p95": 2297.54,
+    "mean": 2170.44,
+    "min": 2077.32,
+    "max": 2432.22
+  },
+  "samples": [
+    {
+      "e2e_ms": 2297.5433069996143,
+      "text_preview": "Explain Triton dynamic batching in 5 bullet points.  1. Triton dynamic batching is a technique used in machine learning inference to optimize resource utilization and reduce latenc"
+    },
+    {
+      "e2e_ms": 2121.5006279999216,
+      "text_preview": "Summarize FSDP vs DeepSpeed ZeRO-2 in 6 bullets.  1. FSDP (Fully Sharded Data Parallelism) is a framework-agnostic approach to data parallelism that shards both data and model weig"
+    },
+    {
+      "e2e_ms": 2112.1385529995678,
+      "text_preview": "Write a short troubleshooting checklist for CUDA OOM during decoding.  1. Check GPU memory usage:    * Use NVIDIA System Management Interface (nvidia-smi) to monitor GPU memory usa"
+    }
+  ],
+  "note": "End-to-end request latency via Triton HTTP for Python backend. Decode tok/s is not measured because backend returns full text."
+}

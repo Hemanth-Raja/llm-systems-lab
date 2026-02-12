@@ -2,6 +2,11 @@ name: "mistral7b_python"
 backend: "python"
 max_batch_size: 8
 
+dynamic_batching {
+  preferred_batch_size: [ 2, 4, 8 ]
+  max_queue_delay_microseconds: 2000
+}
+
 input [
   {
     name: "PROMPT"

@@ -1,0 +1,31 @@
+{
+  "target": "triton_http_concurrency_sweep_dynamic_batching",
+  "timestamp": "2026-02-12 12:07:24",
+  "sweeps": [
+    {
+      "concurrency": 1,
+      "throughput_rps": 0.448,
+      "p50_ms": 2217.2,
+      "p95_ms": 2293.57
+    },
+    {
+      "concurrency": 2,
+      "throughput_rps": 0.779,
+      "p50_ms": 2628.79,
+      "p95_ms": 2679.51
+    },
+    {
+      "concurrency": 4,
+      "throughput_rps": 0.782,
+      "p50_ms": 5046.78,
+      "p95_ms": 5290.11
+    },
+    {
+      "concurrency": 8,
+      "throughput_rps": 1.494,
+      "p50_ms": 5360.04,
+      "p95_ms": 5503.04
+    }
+  ],
+  "note": "Enabled Triton dynamic_batching + batched execute() in Python backend."
+}

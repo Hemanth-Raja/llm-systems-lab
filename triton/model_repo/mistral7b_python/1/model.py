@@ -20,6 +20,10 @@ class TritonPythonModel:
 
         t0 = time.time()
         self.tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, use_fast=True, cache_dir=CACHE_DIR)
+        # Enable batching: ensure tokenizer has a pad token
+        if self.tokenizer.pad_token is None:
+            self.tokenizer.pad_token = self.tokenizer.eos_token
+
         print(f"[mistral7b_python] tokenizer loaded in {time.time()-t0:.1f}s", flush=True)
 
         t1 = time.time()
@@ -39,28 +43,42 @@ class TritonPythonModel:
         # Guard: if initialize failed for some reason, error clearly.
         if not hasattr(self, "tokenizer") or not hasattr(self, "model"):
             err = "Model not initialized (missing tokenizer/model). Check init logs."
-            responses = []
-            for _ in requests:
-                responses.append(pb_utils.InferenceResponse(
-                    output_tensors=[],
-                    error=pb_utils.TritonError(err)
-                ))
-            return responses
+            return [
+                pb_utils.InferenceResponse(output_tensors=[], error=pb_utils.TritonError(err))
+                for _ in requests
+            ]
 
-        responses = []
+        # Collect prompts from all requests (micro-batch)
+        prompts = []
+        for request in requests:
+            prompt_tensor = pb_utils.get_input_tensor_by_name(request, "PROMPT")
+            prompt = prompt_tensor.as_numpy()[0][0].decode("utf-8")
+            prompts.append(prompt)
+
         with torch.inference_mode():
-            for request in requests:
-                prompt_tensor = pb_utils.get_input_tensor_by_name(request, "PROMPT")
-                prompt = prompt_tensor.as_numpy()[0][0].decode("utf-8")
+            # Batch tokenize (pad to max length in the batch)
+            inputs = self.tokenizer(
+                prompts,
+                return_tensors="pt",
+                padding=True,
+                truncation=True,
+            ).to(self.model.device)
 
-                inputs = self.tokenizer(prompt, return_tensors="pt").to(self.model.device)
-                out = self.model.generate(
-                    **inputs,
-                    max_new_tokens=self.max_new_tokens,
-                    do_sample=False,
-                    use_cache=True,
-                )
-                text = self.tokenizer.decode(out[0], skip_special_tokens=True).encode("utf-8")
-                out_tensor = pb_utils.Tensor("TEXT", np.array([[text]], dtype=object))
-                responses.append(pb_utils.InferenceResponse(output_tensors=[out_tensor]))
+            # Single batched generate
+            out = self.model.generate(
+                **inputs,
+                max_new_tokens=self.max_new_tokens,
+                do_sample=False,
+                use_cache=True,
+            )
+
+            # Decode per item
+            texts = self.tokenizer.batch_decode(out, skip_special_tokens=True)
+
+        # Return one response per request
+        responses = []
+        for text in texts:
+            b = text.encode("utf-8")
+            out_tensor = pb_utils.Tensor("TEXT", np.array([[b]], dtype=object))
+            responses.append(pb_utils.InferenceResponse(output_tensors=[out_tensor]))
         return responses

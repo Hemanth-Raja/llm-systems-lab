@@ -1,0 +1,40 @@
+{
+  "target": "triton_http_concurrency_sweep_instance_count_2",
+  "timestamp": "2026-02-12 12:28:28",
+  "instance_group_count": 2,
+  "dynamic_batching": {
+    "preferred_batch_size": [
+      2,
+      4,
+      8
+    ],
+    "max_queue_delay_us": 2000
+  },
+  "sweeps": [
+    {
+      "concurrency": 1,
+      "throughput_rps": 0.441,
+      "p50_ms": 2219.71,
+      "p95_ms": 2497.69
+    },
+    {
+      "concurrency": 2,
+      "throughput_rps": 0.784,
+      "p50_ms": 2606.41,
+      "p95_ms": 2670.69
+    },
+    {
+      "concurrency": 4,
+      "throughput_rps": 0.703,
+      "p50_ms": 5871.53,
+      "p95_ms": 6237.25
+    },
+    {
+      "concurrency": 8,
+      "throughput_rps": 0.936,
+      "p50_ms": 8460.82,
+      "p95_ms": 10959.94
+    }
+  ],
+  "note": "Two model instances on a single GPU reduced throughput vs single instance due to memory pressure + scheduling overhead."
+}

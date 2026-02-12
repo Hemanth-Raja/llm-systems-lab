@@ -70,3 +70,45 @@ The limiting factor is decode-bound generation throughput. Batching improves ari
 - Speculative decoding
 - Multi-instance scaling
 
+## Instance Scaling Experiment (Single GPU)
+
+### Experiment
+
+Changed:
+
+instance_group [{ kind: KIND_GPU count: 1 }]
+
+to:
+
+instance_group [{ kind: KIND_GPU count: 2 }]
+
+while keeping dynamic batching enabled.
+
+### Results (Concurrency = 8)
+
+| Configuration | Throughput (RPS) | p50 (ms) | p95 (ms) |
+|--------------|------------------|----------|----------|
+| 1 instance  | 1.49 | ~5360 | ~5503 |
+| 2 instances | 0.93 | ~8460 | ~10959 |
+
+### Observation
+
+Adding a second model instance on the same GPU **reduced throughput by ~37%** and increased latency.
+
+### Root Cause
+
+- Two full model replicas compete for GPU memory
+- KV cache fragmentation increases
+- CUDA context switching overhead increases
+- Dynamic batching efficiency decreases (smaller effective batches per instance)
+
+### Conclusion
+
+For large decoder-only LLMs on a single high-memory GPU:
+- Dynamic batching > multi-instance replication
+- Instance scaling is beneficial only when:
+  - The model is small relative to GPU capacity
+  - Workload is CPU-bound
+  - Requests are extremely short
+
+This experiment demonstrates that naive horizontal scaling within a single GPU can degrade performance.
